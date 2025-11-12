@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Normal mode layout -->
+    <LinearLayout
+        android:id="@+id/normal_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:minHeight="1000dp">
+
+                <!-- Alliance Bank Input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Alliance:"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <EditText
+                        android:id="@+id/alliance_balance_input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="Alliance Bank Balance (RM)"
+                        android:inputType="numberDecimal" />
+                </LinearLayout>
+
+                <!-- RHB Bank Input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RHB:"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <EditText
+                        android:id="@+id/rhb_balance_input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="RHB Bank Balance (RM)"
+                        android:inputType="numberDecimal" />
+                </LinearLayout>
+
+                <!-- CIMB Bank Input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CIMB:"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <EditText
+                        android:id="@+id/cimb_balance_input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="CIMB Bank Balance (RM)"
+                        android:inputType="numberDecimal" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/months_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Prediction Period (Months)"
+                    android:inputType="number" />
+
+                <Button
+                    android:id="@+id/calculate_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Calculate Balance" />
+
+                <TextView
+                    android:id="@+id/lowest_balance_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Lowest Balance: RM 0.00"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/lowest_balance_date_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Lowest Balance Date: N/A"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/toggle_fullscreen_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/toggle_fullscreen" />
+
+                <com.example.financemonitoring2.BalanceChartView
+                    android:id="@+id/balance_chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="600dp"
+                    android:background="#333333" />
+
+                <!-- Food Expense Input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Food Expense:"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <EditText
+                        android:id="@+id/food_expense_input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="Daily Food Expense (RM)"
+                        android:inputType="numberDecimal" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/extra_date_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Extra Movement Date (yyyy-MM-dd)"
+                    android:inputType="none"
+                    android:enabled="false"
+                    android:focusable="false" />
+
+                <Button
+                    android:id="@+id/select_date_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/select_date" />
+
+                <EditText
+                    android:id="@+id/extra_desc_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Extra Movement Description"
+                    android:inputType="text" />
+
+                <!-- Extra Movement Amount Input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Extra Amount:"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <EditText
+                        android:id="@+id/extra_amount_input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="Extra Movement Amount (RM, + for add, - for subtract)"
+                        android:inputType="numberSigned|numberDecimal" />
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/recurring_checkbox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Recurring Monthly" />
+
+                <Button
+                    android:id="@+id/add_extra_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Add Extra Movement" />
+
+                <Spinner
+                    android:id="@+id/movement_spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:prompt="@string/prompt_movement" />
+
+                <Button
+                    android:id="@+id/remove_extra_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Remove Selected Movement" />
+
+                <TextView
+                    android:id="@+id/movement_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Extra Movements:"
+                    android:textSize="16sp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <!-- Fullscreen mode layout -->
+    <RelativeLayout
+        android:id="@+id/fullscreen_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <com.example.financemonitoring2.BalanceChartView
+            android:id="@+id/balance_chart_fullscreen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#333333" />
+
+        <Button
+            android:id="@+id/fab_menu"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_alignParentEnd="true"
+            android:layout_margin="16dp"
+            android:background="@android:drawable/ic_menu_more"
+            android:contentDescription="Menu"
+            android:padding="16dp" />
+
+        <LinearLayout
+            android:id="@+id/fab_menu_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_below="@id/fab_menu"
+            android:layout_marginEnd="16dp"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/exit_fullscreen_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Exit Fullscreen" />
+
+            <Button
+                android:id="@+id/calculate_button_fullscreen"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calculate Balance" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</LinearLayout>

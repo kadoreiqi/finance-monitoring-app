@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">FinanceMonitoring2</string>
+    <string name="toggle_fullscreen">Toggle Fullscreen Chart</string>
+    <string name="select_date">Select Date</string>
+    <string name="prompt_movement">Select Movement</string>
+    <string name="lowest_balance">Lowest Balance: RM %.2f</string>
+    <string name="lowest_balance_date">Lowest Balance Date: %s</string>
+</resources>
